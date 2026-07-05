@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政策手帖 — 官公庁情報と日本のゆくえ</title>
+<style>
+:root{
+  --paper:#F4F6F3;
+  --card:#FFFFFF;
+  --ink:#22262C;
+  --indigo:#27436B;
+  --indigo-deep:#1B2E4A;
+  --vermilion:#B7412F;
+  --line:#D9DED9;
+  --muted:#69707A;
+  --ok:#2E6B4F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+  font-size:15px;line-height:1.75;
+}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+
+/* ---- header ---- */
+header{
+  background:var(--indigo-deep);
+  color:#EDF0EA;
+  padding:0;
+  position:relative;
+  overflow:hidden;
+}
+.head-inner{
+  max-width:780px;margin:0 auto;
+  display:flex;align-items:stretch;gap:18px;
+  padding:22px 20px 18px;
+}
+.spine{
+  writing-mode:vertical-rl;
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+  font-size:12px;letter-spacing:.35em;
+  color:#9FB0C6;
+  border-left:1px solid rgba(255,255,255,.22);
+  padding-left:10px;
+  flex:none;
+}
+.head-title h1{
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:600;font-size:30px;letter-spacing:.12em;line-height:1.3;
+}
+.head-title p{font-size:12.5px;color:#B7C3D4;margin-top:4px;letter-spacing:.06em}
+.seal{
+  position:absolute;right:18px;top:18px;
+  width:40px;height:40px;border:2px solid var(--vermilion);
+  color:var(--vermilion);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Hiragino Mincho ProN",serif;font-size:19px;font-weight:700;
+  transform:rotate(-4deg);opacity:.92;
+}
+
+/* ---- tabs ---- */
+nav{
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;
+}
+.tabs{
+  max-width:780px;margin:0 auto;display:flex;
+  overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 0 auto;padding:12px 14px;border:none;background:none;
+  font-size:14px;color:var(--muted);cursor:pointer;
+  border-bottom:3px solid transparent;white-space:nowrap;
+  font-family:inherit;
+}
+.tab:focus-visible{outline:2px solid var(--indigo);outline-offset:-2px}
+.tab.active{color:var(--indigo-deep);font-weight:700;border-bottom-color:var(--vermilion)}
+
+/* ---- layout ---- */
+main{max-width:780px;margin:0 auto;padding:18px 16px 80px}
+section{display:none}
+section.active{display:block}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:16px 16px 18px;margin-bottom:16px;
+}
+h2{
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+  font-size:18px;letter-spacing:.08em;color:var(--indigo-deep);
+  margin-bottom:10px;
+  border-bottom:1px solid var(--line);padding-bottom:8px;
+}
+h3{font-size:14.5px;color:var(--indigo);margin:14px 0 6px}
+.note{font-size:12.5px;color:var(--muted);margin-top:6px}
+.badge{
+  display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;
+  border:1px solid var(--indigo);color:var(--indigo);margin-right:6px;
+}
+
+/* ---- controls ---- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip{
+  padding:6px 13px;border-radius:20px;border:1px solid var(--line);
+  background:var(--card);font-size:13.5px;cursor:pointer;color:var(--ink);
+  font-family:inherit;
+}
+.chip.sel{background:var(--indigo);border-color:var(--indigo);color:#fff}
+textarea,input[type=text],input[type=url],input[type=password],select{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;
+  font-size:15px;font-family:inherit;background:#FBFCFA;color:var(--ink);
+}
+textarea{min-height:74px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--indigo);border-color:var(--indigo)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.btn{
+  display:inline-block;padding:10px 20px;border-radius:6px;border:none;
+  background:var(--indigo);color:#fff;font-size:14.5px;cursor:pointer;
+  font-family:inherit;letter-spacing:.04em;
+}
+.btn:hover{background:var(--indigo-deep)}
+.btn:disabled{background:#9AA5B1;cursor:default}
+.btn.sub{background:var(--card);color:var(--indigo);border:1px solid var(--indigo)}
+.btn.danger{background:var(--card);color:var(--vermilion);border:1px solid var(--vermilion)}
+.btn.small{padding:5px 12px;font-size:12.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+
+/* ---- results & lists ---- */
+.result{
+  background:#FBFCFA;border:1px solid var(--line);border-left:3px solid var(--indigo);
+  border-radius:6px;padding:14px;margin-top:14px;
+  white-space:pre-wrap;word-break:break-word;font-size:14.5px;
+}
+.result a{color:var(--indigo);word-break:break-all}
+.item{
+  border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:10px;
+  background:var(--card);
+}
+.item .meta{font-size:12px;color:var(--muted);margin-bottom:4px}
+.item .title{font-weight:700;font-size:14.5px}
+.item .body{font-size:13.5px;margin-top:6px;white-space:pre-wrap;word-break:break-word;color:#3A3F46}
+.item .body.clamp{max-height:130px;overflow:hidden;position:relative}
+.item .body.clamp::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:44px;
+  background:linear-gradient(transparent,var(--card));
+}
+.item a{color:var(--indigo);word-break:break-all}
+.item .ops{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.empty{
+  text-align:center;color:var(--muted);font-size:13.5px;padding:26px 10px;
+  border:1px dashed var(--line);border-radius:8px;margin-top:12px;
+}
+.status{font-size:13px;margin-top:10px;color:var(--muted)}
+.status.err{color:var(--vermilion)}
+.status.ok{color:var(--ok)}
+.spinner{
+  display:inline-block;width:14px;height:14px;border:2px solid var(--line);
+  border-top-color:var(--indigo);border-radius:50%;
+  animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+
+/* ---- dashboard strip ---- */
+.dash{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;
+}
+.dash .cell{
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 6px;text-align:center;
+}
+.dash .num{
+  font-family:"Hiragino Mincho ProN",serif;font-size:24px;color:var(--indigo-deep);
+  line-height:1.2;
+}
+.dash .lab{font-size:11.5px;color:var(--muted)}
+
+/* ---- chart ---- */
+.chart-wrap{overflow-x:auto;margin-top:8px}
+.chart-cap{font-size:12px;color:var(--muted);margin-top:4px}
+footer{
+  max-width:780px;margin:0 auto;padding:14px 16px 30px;
+  font-size:11.5px;color:var(--muted);text-align:center;
+}
+@media (max-width:520px){
+  .head-title h1{font-size:24px}
+  .spine{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="spine">官公庁情報アーカイブ</div>
+    <div class="head-title">
+      <h1>政策手帖</h1>
+      <p>公式情報を集め、十年後・三十年後の日本を見立てる</p>
+    </div>
+  </div>
+  <div class="seal serif" aria-hidden="true">政</div>
+</header>
+
+<nav>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="survey" role="tab">AI調査</button>
+    <button class="tab" data-tab="stats" role="tab">統計</button>
+    <button class="tab" data-tab="clip" role="tab">クリップ</button>
+    <button class="tab" data-tab="outlook" role="tab">展望</button>
+    <button class="tab" data-tab="settings" role="tab">設定</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ AI調査 ============ -->
+<section id="sec-survey" class="active">
+  <div class="dash">
+    <div class="cell"><div class="num" id="cnt-surveys">0</div><div class="lab">調査記録</div></div>
+    <div class="cell"><div class="num" id="cnt-clips">0</div><div class="lab">クリップ</div></div>
+    <div class="cell"><div class="num" id="cnt-reports">0</div><div class="lab">展望レポート</div></div>
+  </div>
+
+  <div class="card">
+    <h2>官公庁情報をAIで調査する</h2>
+    <p class="note">Web検索つきAIが官公庁・自治体の公式サイト（go.jp / lg.jp）を優先して調べ、出典つきで要約します。</p>
+
+    <label>テーマ</label>
+    <div class="chips" id="survey-themes"></div>
+
+    <label>定番の問い（タップで入力）</label>
+    <div class="chips" id="preset-qs"></div>
+
+    <label for="survey-q">調べたいこと</label>
+    <textarea id="survey-q" placeholder="例：こども未来戦略の最新の進捗と主要施策は？"></textarea>
+
+    <div class="row">
+      <button class="btn" id="btn-survey">調査を実行</button>
+      <span class="status" id="survey-status"></span>
+    </div>
+    <div id="survey-result-area"></div>
+  </div>
+
+  <div class="card">
+    <h2>調査記録</h2>
+    <div id="survey-list"></div>
+  </div>
+</section>
+
+<!-- ============ 統計 ============ -->
+<section id="sec-stats">
+  <div class="card">
+    <h2>公式推計でみる長期トレンド</h2>
+    <p class="note">出典：国立社会保障・人口問題研究所「日本の将来推計人口（令和5年推計）」出生中位・死亡中位仮定。数値は概数です。最新値・詳細はAI調査タブで確認してください。</p>
+    <h3>総人口の見通し（万人）</h3>
+    <div class="chart-wrap" id="chart-pop"></div>
+    <h3>高齢化率（65歳以上人口割合・％）</h3>
+    <div class="chart-wrap" id="chart-aging"></div>
+    <p class="chart-cap">2070年には総人口が約8,700万人まで減少し、およそ2.6人に1人が65歳以上になる推計です。</p>
+  </div>
+
+  <div class="card">
+    <h2>e-Stat 統計表を検索</h2>
+    <p class="note">政府統計の総合窓口（e-Stat）のAPIで統計表を検索します。利用には無料のアプリケーションID登録が必要です（設定タブ）。</p>
+    <label for="estat-q">キーワード</label>
+    <input type="text" id="estat-q" placeholder="例：将来推計人口、社会保障給付費、エネルギー需給">
+    <div class="row">
+      <button class="btn" id="btn-estat">e-Statを検索</button>
+      <span class="status" id="estat-status"></span>
+    </div>
+    <div id="estat-results"></div>
+  </div>
+</section>
+
+<!-- ============ クリップ ============ -->
+<section id="sec-clip">
+  <div class="card">
+    <h2>公式発表をクリップする</h2>
+    <p class="note">白書・審議会資料・報道発表など、気になった公式情報を手動で記録します。展望分析の材料になります。</p>
+    <label>テーマ</label>
+    <div class="chips" id="clip-themes"></div>
+    <label for="clip-title">タイトル</label>
+    <input type="text" id="clip-title" placeholder="例：第7次エネルギー基本計画 閣議決定">
+    <label for="clip-url">URL（任意）</label>
+    <input type="url" id="clip-url" placeholder="https://www.example.go.jp/...">
+    <label for="clip-memo">メモ・要点</label>
+    <textarea id="clip-memo" placeholder="要点や気づきを書き残す"></textarea>
+    <div class="row">
+      <button class="btn" id="btn-clip">クリップを保存</button>
+      <span class="status" id="clip-status"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>クリップ一覧</h2>
+    <div class="chips" id="clip-filter"></div>
+    <div id="clip-list"></div>
+  </div>
+</section>
+
+<!-- ============ 展望 ============ -->
+<section id="sec-outlook">
+  <div class="card">
+    <h2>10年後・30年後を見立てる</h2>
+    <p class="note">蓄積した調査記録とクリップをAIが横断分析し、テーマ別に将来シナリオを描きます。材料が多いほど精度が上がります。</p>
+    <label>テーマ</label>
+    <div class="chips" id="outlook-themes"></div>
+    <label>時間軸</label>
+    <div class="chips" id="outlook-horizon">
+      <button class="chip sel" data-h="10年">10年後（2036年頃）</button>
+      <button class="chip" data-h="30年">30年後（2056年頃）</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="btn-outlook">展望を生成</button>
+      <span class="status" id="outlook-status"></span>
+    </div>
+    <div id="outlook-result-area"></div>
+  </div>
+
+  <div class="card">
+    <h2>展望レポート</h2>
+    <div id="report-list"></div>
+  </div>
+</section>
+
+<!-- ============ 設定 ============ -->
+<section id="sec-settings">
+  <div class="card">
+    <h2>e-Stat API 設定</h2>
+    <p class="note">e-Statの利用登録（無料）で発行されるアプリケーションIDを保存します。登録：e-Stat公式サイト →「API機能」→ ユーザ登録。</p>
+    <label for="set-appid">アプリケーションID</label>
+    <input type="password" id="set-appid" placeholder="発行されたappIdを入力" autocomplete="off">
+    <div class="row">
+      <button class="btn" id="btn-save-appid">保存</button>
+      <span class="status" id="settings-status"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>データの書き出し・読み込み</h2>
+    <div class="row">
+      <button class="btn sub" id="btn-export">JSONを書き出す</button>
+    </div>
+    <label for="import-text">読み込み（書き出したJSONを貼り付け）</label>
+    <textarea id="import-text" placeholder='{"surveys":[...]}'></textarea>
+    <div class="row">
+      <button class="btn" id="btn-merge">突き合わせて統合</button>
+      <button class="btn sub" id="btn-import">置き換える</button>
+      <span class="status" id="io-status"></span>
+    </div>
+    <p class="note">「統合」は今ある記録を残したまま、重複しない記録だけを足します（アーティファクトとPagesの両刀使い向け）。「置き換える」は今の記録を破棄して丸ごと入れ替えます。統合前に一度「書き出す」でバックアップを取ると安全です。</p>
+  </div>
+
+  <div class="card">
+    <h2>データの初期化</h2>
+    <p class="note">すべての調査記録・クリップ・レポートを削除します。取り消せません。</p>
+    <div class="row">
+      <button class="btn danger" id="btn-wipe">すべて削除</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>この手帖について</h2>
+    <p style="font-size:13.5px">
+      保存先：<span id="storage-mode">確認中</span><br>
+      AI調査・展望生成はClaude上のプレビューで動作します。GitHub Pagesに設置した場合、クリップ・統計チャート・e-Stat検索・データ入出力はそのまま使えます（保存はブラウザ内）。
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>政策手帖 v1.1 ｜ 公式一次情報にあたる習慣のための道具</footer>
+
+<script>
+'use strict';
+/* ============================================================
+   政策手帖 v1.0
+   - 3方式：AI調査（Claude API + Web検索）／e-Stat API（JSONP）／手動クリップ
+   - 保存：window.storage（アーティファクト）→ localStorage → メモリ の順で自動選択
+   ============================================================ */
+
+const THEMES = ['人口・社会保障','財政・経済・産業','エネルギー・環境','国土・防災・地方創生'];
+
+const PRESETS = {
+  '人口・社会保障': [
+    'こども未来戦略の最新の進捗と主要施策は？',
+    '年金・医療・介護制度の直近の改正動向は？'
+  ],
+  '財政・経済・産業': [
+    '最新の「骨太の方針」の重点分野は？',
+    '政府の産業政策・スタートアップ支援の柱は？'
+  ],
+  'エネルギー・環境': [
+    'エネルギー基本計画の最新の電源構成目標は？',
+    'GX（グリーントランスフォーメーション）推進の進捗は？'
+  ],
+  '国土・防災・地方創生': [
+    '国土強靱化の最新計画のポイントは？',
+    '地方創生・デジタル田園都市構想の最新方針は？'
+  ]
+};
+
+/* ---------------- storage ---------------- */
+const STORE_KEY = 'seisaku-techo-v1';
+let state = { surveys: [], clips: [], reports: [], settings: { estatAppId: '' } };
+let storageMode = 'memory';
+
+async function detectAndLoad() {
+  // 1) artifact persistent storage
+  if (window.storage && typeof window.storage.get === 'function') {
+    try {
+      const r = await window.storage.get(STORE_KEY);
+      if (r && r.value) state = mergeState(JSON.parse(r.value));
+      storageMode = 'artifact';
+      return;
+    } catch (e) {
+      // key not found is fine — still artifact mode if set works
+      try { await window.storage.set(STORE_KEY + ':probe', '1'); storageMode = 'artifact'; return; }
+      catch (e2) { /* fall through */ }
+    }
+  }
+  // 2) localStorage (GitHub Pages等)
+  try {
+    const t = '__st_probe__';
+    localStorage.setItem(t, '1'); localStorage.removeItem(t);
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) state = mergeState(JSON.parse(raw));
+    storageMode = 'local';
+    return;
+  } catch (e) { /* fall through */ }
+  storageMode = 'memory';
+}
+
+function mergeState(loaded) {
+  return {
+    surveys: Array.isArray(loaded.surveys) ? loaded.surveys : [],
+    clips: Array.isArray(loaded.clips) ? loaded.clips : [],
+    reports: Array.isArray(loaded.reports) ? loaded.reports : [],
+    settings: Object.assign({ estatAppId: '' }, loaded.settings || {})
+  };
+}
+
+let saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const json = JSON.stringify(state);
+    try {
+      if (storageMode === 'artifact') await window.storage.set(STORE_KEY, json);
+      else if (storageMode === 'local') localStorage.setItem(STORE_KEY, json);
+    } catch (e) { console.error('保存エラー', e); }
+  }, 250);
+}
+
+/* ---------------- utils ---------------- */
+const $ = (id) => document.getElementById(id);
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function linkify(escaped) {
+  return escaped.replace(/(https?:\/\/[^\s<>"）)]+)/g,
+    '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+function fmtDate(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function setStatus(id, msg, cls) {
+  const el = $(id);
+  el.textContent = msg || '';
+  el.className = 'status' + (cls ? ' ' + cls : '');
+}
+function setLoading(id, msg) {
+  const el = $(id);
+  el.className = 'status';
+  el.innerHTML = '<span class="spinner"></span>' + esc(msg);
+}
+/* サンドボックス環境ではconfirm()が使えないため、二度タップで確認する */
+function armButton(btn, armedText, fn) {
+  if (btn.dataset.armed) {
+    delete btn.dataset.armed;
+    btn.textContent = btn.dataset.orig;
+    fn();
+    return;
+  }
+  btn.dataset.armed = '1';
+  btn.dataset.orig = btn.textContent;
+  btn.textContent = armedText;
+  setTimeout(() => {
+    if (btn.dataset.armed) {
+      delete btn.dataset.armed;
+      btn.textContent = btn.dataset.orig;
+    }
+  }, 3000);
+}
+
+/* ---------------- theme chips ---------------- */
+function buildThemeChips(containerId, allowAll) {
+  const box = $(containerId);
+  box.innerHTML = '';
+  const list = allowAll ? ['すべて', ...THEMES] : THEMES;
+  list.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (i === 0 ? ' sel' : '');
+    b.textContent = t;
+    b.dataset.theme = t;
+    b.addEventListener('click', () => {
+      box.querySelectorAll('.chip').forEach(c => c.classList.remove('sel'));
+      b.classList.add('sel');
+      if (containerId === 'survey-themes') renderPresets();
+      if (containerId === 'clip-filter') renderClips();
+    });
+    box.appendChild(b);
+  });
+}
+function selectedTheme(containerId) {
+  const sel = $(containerId).querySelector('.chip.sel');
+  return sel ? sel.dataset.theme : THEMES[0];
+}
+
+function renderPresets() {
+  const theme = selectedTheme('survey-themes');
+  const box = $('preset-qs');
+  box.innerHTML = '';
+  (PRESETS[theme] || []).forEach(q => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = q;
+    b.addEventListener('click', () => { $('survey-q').value = q; });
+    box.appendChild(b);
+  });
+}
+
+/* ---------------- Claude API ---------------- */
+async function callClaude(prompt, useSearch) {
+  const body = {
+    model: 'claude-sonnet-4-6',
+    max_tokens: 1000,
+    messages: [{ role: 'user', content: prompt }]
+  };
+  if (useSearch) body.tools = [{ type: 'web_search_20250305', name: 'web_search' }];
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) throw new Error('API応答エラー (' + res.status + ')');
+  const data = await res.json();
+  if (!data.content) throw new Error('応答が空でした');
+  const text = data.content.map(b => b.type === 'text' ? b.text : '').filter(Boolean).join('\n');
+  if (!text.trim()) throw new Error('テキスト応答が得られませんでした');
+  return text.trim();
+}
+
+/* ---------------- AI調査 ---------------- */
+async function runSurvey() {
+  const q = $('survey-q').value.trim();
+  const theme = selectedTheme('survey-themes');
+  if (!q) { setStatus('survey-status', '調べたいことを入力してください', 'err'); return; }
+  const btn = $('btn-survey');
+  btn.disabled = true;
+  setLoading('survey-status', '官公庁情報を検索・要約中（30秒ほどかかることがあります）');
+  $('survey-result-area').innerHTML = '';
+  const prompt =
+    'あなたは日本の政策リサーチャーです。Web検索を使い、官公庁・自治体の公式サイト（go.jp / lg.jp ドメイン）の一次情報を最優先で参照して、次の問いに日本語で答えてください。\n' +
+    '問い：' + q + '\n' +
+    '関連テーマ：' + theme + '\n\n' +
+    '出力形式：\n' +
+    '【要約】3行以内\n' +
+    '【要点】箇条書き3〜5点。各項目の末尾に出典URLを添える\n' +
+    '【将来への含意】10〜30年スパンで何を意味するか2行\n' +
+    '注意：推測と事実を区別し、公式情報が見つからない点はその旨を明記。簡潔に。';
+  try {
+    const answer = await callClaude(prompt, true);
+    setStatus('survey-status', '完了', 'ok');
+    const area = $('survey-result-area');
+    area.innerHTML =
+      '<div class="result">' + linkify(esc(answer)) + '</div>' +
+      '<div class="row"><button class="btn sub" id="btn-save-survey">この結果を記録に保存</button></div>';
+    $('btn-save-survey').addEventListener('click', () => {
+      state.surveys.unshift({ id: uid(), ts: Date.now(), theme, q, answer });
+      save(); renderSurveys(); renderDash();
+      setStatus('survey-status', '記録に保存しました', 'ok');
+      $('btn-save-survey').disabled = true;
+    });
+  } catch (e) {
+    setStatus('survey-status', 'AI調査を実行できませんでした：' + e.message +
+      '（この機能はClaude上のプレビューで動作します）', 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderSurveys() {
+  const box = $('survey-list');
+  if (!state.surveys.length) {
+    box.innerHTML = '<div class="empty">まだ調査記録がありません。上の欄から最初の調査をどうぞ。</div>';
+    return;
+  }
+  box.innerHTML = state.surveys.map(s =>
+    '<div class="item" data-id="' + s.id + '">' +
+      '<div class="meta"><span class="badge">' + esc(s.theme) + '</span>' + fmtDate(s.ts) + '</div>' +
+      '<div class="title">' + esc(s.q) + '</div>' +
+      '<div class="body clamp">' + linkify(esc(s.answer)) + '</div>' +
+      '<div class="ops">' +
+        '<button class="btn small sub" data-op="toggle">全文をひらく</button>' +
+        '<button class="btn small danger" data-op="del">削除</button>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+
+/* ---------------- クリップ ---------------- */
+function addClip() {
+  const title = $('clip-title').value.trim();
+  const url = $('clip-url').value.trim();
+  const memo = $('clip-memo').value.trim();
+  const theme = selectedTheme('clip-themes');
+  if (!title && !memo) { setStatus('clip-status', 'タイトルかメモのどちらかは入力してください', 'err'); return; }
+  if (url && !/^https?:\/\//.test(url)) { setStatus('clip-status', 'URLは https:// から入力してください', 'err'); return; }
+  state.clips.unshift({ id: uid(), ts: Date.now(), theme, title, url, memo });
+  save();
+  $('clip-title').value = ''; $('clip-url').value = ''; $('clip-memo').value = '';
+  setStatus('clip-status', 'クリップを保存しました', 'ok');
+  renderClips(); renderDash();
+}
+
+function renderClips() {
+  const filter = selectedTheme('clip-filter');
+  const list = state.clips.filter(c => filter === 'すべて' || c.theme === filter);
+  const box = $('clip-list');
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">クリップはまだありません。公式発表を見つけたら書き留めましょう。</div>';
+    return;
+  }
+  box.innerHTML = list.map(c =>
+    '<div class="item" data-id="' + c.id + '">' +
+      '<div class="meta"><span class="badge">' + esc(c.theme) + '</span>' + fmtDate(c.ts) + '</div>' +
+      (c.title ? '<div class="title">' + esc(c.title) + '</div>' : '') +
+      (c.url ? '<div class="body"><a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.url) + '</a></div>' : '') +
+      (c.memo ? '<div class="body">' + esc(c.memo) + '</div>' : '') +
+      '<div class="ops"><button class="btn small danger" data-op="del">削除</button></div>' +
+    '</div>'
+  ).join('');
+}
+
+/* ---------------- 展望 ---------------- */
+function buildCorpus(theme) {
+  const pick = (arr) => arr.filter(x => theme === 'すべて' || x.theme === theme);
+  const parts = [];
+  pick(state.surveys).slice(0, 8).forEach(s => {
+    parts.push('■調査：' + s.q + '\n' + s.answer.slice(0, 400));
+  });
+  pick(state.clips).slice(0, 12).forEach(c => {
+    parts.push('■クリップ：' + (c.title || '') + (c.memo ? '\n' + c.memo.slice(0, 200) : '') + (c.url ? '\n' + c.url : ''));
+  });
+  let corpus = parts.join('\n\n');
+  if (corpus.length > 6000) corpus = corpus.slice(0, 6000) + '…';
+  return corpus;
+}
+
+async function runOutlook() {
+  const theme = selectedTheme('outlook-themes');
+  const hSel = $('outlook-horizon').querySelector('.chip.sel');
+  const horizon = hSel ? hSel.dataset.h : '10年';
+  const btn = $('btn-outlook');
+  const corpus = buildCorpus(theme);
+  btn.disabled = true;
+  setLoading('outlook-status', '収集情報を横断分析中');
+  $('outlook-result-area').innerHTML = '';
+  const prompt =
+    'あなたは日本の政策アナリストです。以下は利用者が官公庁の公式情報から収集したメモです。' +
+    'これを主な根拠として、テーマ「' + theme + '」について' + horizon + '後の日本の姿を展望してください。\n\n' +
+    '【収集メモ】\n' + (corpus || '（まだ収集メモがありません。国立社会保障・人口問題研究所の将来推計人口、エネルギー基本計画、財政の中長期試算など、政府の代表的な公式推計・計画を根拠にしてください）') + '\n\n' +
+    '出力形式（日本語・簡潔に）：\n' +
+    '【現在の政策の方向性】3点\n' +
+    '【' + horizon + '後の基本シナリオ】5行以内\n' +
+    '【上振れ・下振れ要因】各2点\n' +
+    '【個人にできる備え】2点\n' +
+    '注意：収集メモにない事項は一般に公表されている政府推計を参照し、推測は推測と明記すること。';
+  try {
+    const answer = await callClaude(prompt, false);
+    setStatus('outlook-status', '完了', 'ok');
+    const area = $('outlook-result-area');
+    area.innerHTML =
+      '<div class="result">' + linkify(esc(answer)) + '</div>' +
+      '<div class="row"><button class="btn sub" id="btn-save-report">レポートとして保存</button></div>';
+    $('btn-save-report').addEventListener('click', () => {
+      state.reports.unshift({ id: uid(), ts: Date.now(), theme, horizon, text: answer });
+      save(); renderReports(); renderDash();
+      setStatus('outlook-status', 'レポートを保存しました', 'ok');
+      $('btn-save-report').disabled = true;
+    });
+  } catch (e) {
+    setStatus('outlook-status', '展望を生成できませんでした：' + e.message +
+      '（この機能はClaude上のプレビューで動作します）', 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderReports() {
+  const box = $('report-list');
+  if (!state.reports.length) {
+    box.innerHTML = '<div class="empty">展望レポートはまだありません。調査とクリップを溜めてから生成すると読み応えが出ます。</div>';
+    return;
+  }
+  box.innerHTML = state.reports.map(r =>
+    '<div class="item" data-id="' + r.id + '">' +
+      '<div class="meta"><span class="badge">' + esc(r.theme) + '</span><span class="badge">' + esc(r.horizon) + '後</span>' + fmtDate(r.ts) + '</div>' +
+      '<div class="body clamp">' + linkify(esc(r.text)) + '</div>' +
+      '<div class="ops">' +
+        '<button class="btn small sub" data-op="toggle">全文をひらく</button>' +
+        '<button class="btn small danger" data-op="del">削除</button>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+
+/* ---------------- e-Stat (JSONP) ---------------- */
+function estatJSONP(url, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const cb = 'estat_cb_' + uid();
+    const s = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error('タイムアウト（ネットワーク制限の可能性）')); }, timeoutMs || 15000);
+    function cleanup() { clearTimeout(timer); delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
+    window[cb] = (data) => { cleanup(); resolve(data); };
+    s.onerror = () => { cleanup(); reject(new Error('読み込みに失敗しました（この環境では外部APIがブロックされることがあります）')); };
+    s.src = url + '&callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+
+async function searchEstat() {
+  const q = $('estat-q').value.trim();
+  const appId = state.settings.estatAppId;
+  if (!appId) { setStatus('estat-status', '設定タブでe-StatのアプリケーションIDを保存してください', 'err'); return; }
+  if (!q) { setStatus('estat-status', 'キーワードを入力してください', 'err'); return; }
+  const btn = $('btn-estat');
+  btn.disabled = true;
+  setLoading('estat-status', 'e-Statに問い合わせ中');
+  $('estat-results').innerHTML = '';
+  const url = 'https://api.e-stat.go.jp/rest/3.0/app/jsonp/getStatsList?appId=' +
+    encodeURIComponent(appId) + '&searchWord=' + encodeURIComponent(q) + '&limit=8';
+  try {
+    const data = await estatJSONP(url);
+    const root = data && data.GET_STATS_LIST;
+    const status = root && root.RESULT && root.RESULT.STATUS;
+    if (status !== 0) {
+      throw new Error((root && root.RESULT && root.RESULT.ERROR_MSG) || 'APIエラー（appIdをご確認ください）');
+    }
+    let tables = root.DATALIST_INF && root.DATALIST_INF.TABLE_INF;
+    if (!tables) { $('estat-results').innerHTML = '<div class="empty">該当する統計表が見つかりませんでした。</div>'; setStatus('estat-status', '', ''); return; }
+    if (!Array.isArray(tables)) tables = [tables];
+    $('estat-results').innerHTML = tables.map(t => {
+      const id = t['@id'] || '';
+      const statName = (t.STAT_NAME && (t.STAT_NAME['$'] || t.STAT_NAME)) || '';
+      const title = (t.TITLE && (t.TITLE['$'] || t.TITLE)) || '（無題）';
+      const org = (t.GOV_ORG && (t.GOV_ORG['$'] || t.GOV_ORG)) || '';
+      const link = 'https://www.e-stat.go.jp/dbview?sid=' + encodeURIComponent(id);
+      return '<div class="item">' +
+        '<div class="meta">' + esc(org) + (statName ? ' ｜ ' + esc(statName) : '') + '</div>' +
+        '<div class="title">' + esc(String(title)) + '</div>' +
+        '<div class="body"><a href="' + link + '" target="_blank" rel="noopener noreferrer">e-Statでこの統計表をひらく</a></div>' +
+      '</div>';
+    }).join('');
+    setStatus('estat-status', tables.length + '件見つかりました', 'ok');
+  } catch (e) {
+    setStatus('estat-status', e.message, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ---------------- charts (SVG) ---------------- */
+const POP_DATA = [[2020,12615],[2030,12012],[2040,11284],[2050,10469],[2060,9615],[2070,8700]];
+const AGING_DATA = [[2020,28.6],[2030,30.8],[2040,34.8],[2050,37.1],[2060,38.1],[2070,38.7]];
+
+function lineChart(containerId, data, unit, color) {
+  const W = 640, H = 240, PL = 56, PR = 20, PT = 16, PB = 32;
+  const xs = data.map(d => d[0]), ys = data.map(d => d[1]);
+  const xmin = Math.min(...xs), xmax = Math.max(...xs);
+  const ymin = Math.min(...ys) * 0.92, ymax = Math.max(...ys) * 1.04;
+  const X = v => PL + (v - xmin) / (xmax - xmin) * (W - PL - PR);
+  const Y = v => H - PB - (v - ymin) / (ymax - ymin) * (H - PT - PB);
+  let grid = '', xlabels = '', ylabels = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = ymin + (ymax - ymin) * i / 4;
+    const y = Y(v);
+    grid += '<line x1="' + PL + '" y1="' + y + '" x2="' + (W-PR) + '" y2="' + y + '" stroke="#E4E8E3" stroke-width="1"/>';
+    ylabels += '<text x="' + (PL-8) + '" y="' + (y+4) + '" text-anchor="end" font-size="11" fill="#69707A">' +
+      (unit === '%' ? v.toFixed(1) : Math.round(v).toLocaleString()) + '</text>';
+  }
+  xs.forEach(x => {
+    xlabels += '<text x="' + X(x) + '" y="' + (H-10) + '" text-anchor="middle" font-size="11" fill="#69707A">' + x + '</text>';
+  });
+  const pts = data.map(d => X(d[0]) + ',' + Y(d[1])).join(' ');
+  const dots = data.map(d =>
+    '<circle cx="' + X(d[0]) + '" cy="' + Y(d[1]) + '" r="3.5" fill="' + color + '"/>' +
+    '<text x="' + X(d[0]) + '" y="' + (Y(d[1])-9) + '" text-anchor="middle" font-size="10.5" fill="#3A3F46">' +
+      (unit === '%' ? d[1].toFixed(1) : d[1].toLocaleString()) + '</text>'
+  ).join('');
+  $(containerId).innerHTML =
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="推移グラフ">' +
+    grid + ylabels + xlabels +
+    '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2.5"/>' +
+    dots + '</svg>';
+}
+
+/* ---------------- settings / IO ---------------- */
+function saveAppId() {
+  state.settings.estatAppId = $('set-appid').value.trim();
+  save();
+  setStatus('settings-status', state.settings.estatAppId ? '保存しました' : 'IDを空にしました', 'ok');
+}
+
+function exportJson() {
+  try {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'seisaku-techo-backup.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setStatus('io-status', '書き出しました', 'ok');
+  } catch (e) {
+    // fallback: 表示してコピーしてもらう
+    $('import-text').value = JSON.stringify(state);
+    setStatus('io-status', 'ダウンロードできない環境のため、下の欄に出力しました。コピーして保管してください', 'err');
+  }
+}
+
+function importJson() {
+  const raw = $('import-text').value.trim();
+  if (!raw) { setStatus('io-status', 'JSONを貼り付けてください', 'err'); return; }
+  try {
+    state = mergeState(JSON.parse(raw));
+    save(); renderAll();
+    setStatus('io-status', '置き換えて読み込みました', 'ok');
+  } catch (e) {
+    setStatus('io-status', 'JSONを解釈できませんでした：' + e.message, 'err');
+  }
+}
+
+/* 現在の記録に読み込んだ記録を統合する。id一致は重複としてスキップ */
+function mergeArrays(current, incoming) {
+  const seen = new Set(current.map(x => x.id));
+  let added = 0;
+  const merged = current.slice();
+  (incoming || []).forEach(x => {
+    if (x && x.id && !seen.has(x.id)) { merged.push(x); seen.add(x.id); added++; }
+  });
+  merged.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return { merged, added };
+}
+
+function mergeJson() {
+  const raw = $('import-text').value.trim();
+  if (!raw) { setStatus('io-status', 'JSONを貼り付けてください', 'err'); return; }
+  let incoming;
+  try { incoming = mergeState(JSON.parse(raw)); }
+  catch (e) { setStatus('io-status', 'JSONを解釈できませんでした：' + e.message, 'err'); return; }
+
+  const s = mergeArrays(state.surveys, incoming.surveys);
+  const c = mergeArrays(state.clips, incoming.clips);
+  const r = mergeArrays(state.reports, incoming.reports);
+  state.surveys = s.merged;
+  state.clips = c.merged;
+  state.reports = r.merged;
+  // appIdは現在の値を優先。空なら読み込み側で補う
+  if (!state.settings.estatAppId && incoming.settings.estatAppId) {
+    state.settings.estatAppId = incoming.settings.estatAppId;
+  }
+  save(); renderAll();
+  const total = s.added + c.added + r.added;
+  setStatus('io-status',
+    '統合完了：調査' + s.added + '・クリップ' + c.added + '・レポート' + r.added +
+    ' 件を追加（重複は自動スキップ）。合計' + total + '件', 'ok');
+}
+
+function wipeAll() {
+  state = { surveys: [], clips: [], reports: [], settings: state.settings };
+  save(); renderAll();
+  setStatus('io-status', 'すべての記録を削除しました', 'ok');
+}
+
+/* ---------------- list operations (delegate) ---------------- */
+function bindListOps(listId, arrName, rerender) {
+  $(listId).addEventListener('click', (ev) => {
+    const btn = ev.target.closest('button[data-op]');
+    if (!btn) return;
+    const item = btn.closest('.item');
+    const id = item.dataset.id;
+    if (btn.dataset.op === 'del') {
+      armButton(btn, 'もう一度タップで削除', () => {
+        state[arrName] = state[arrName].filter(x => x.id !== id);
+        save(); rerender(); renderDash();
+      });
+    } else if (btn.dataset.op === 'toggle') {
+      const body = item.querySelector('.body');
+      const open = body.classList.toggle('clamp');
+      btn.textContent = open ? '全文をひらく' : 'とじる';
+    }
+  });
+}
+
+/* ---------------- render all ---------------- */
+function renderDash() {
+  $('cnt-surveys').textContent = state.surveys.length;
+  $('cnt-clips').textContent = state.clips.length;
+  $('cnt-reports').textContent = state.reports.length;
+}
+function renderAll() {
+  renderDash(); renderSurveys(); renderClips(); renderReports();
+  $('set-appid').value = state.settings.estatAppId || '';
+}
+
+/* ---------------- init ---------------- */
+async function init() {
+  buildThemeChips('survey-themes', false);
+  buildThemeChips('clip-themes', false);
+  buildThemeChips('clip-filter', true);
+  buildThemeChips('outlook-themes', true);
+  renderPresets();
+
+  // tabs
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      $('sec-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // horizon chips
+  $('outlook-horizon').querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      $('outlook-horizon').querySelectorAll('.chip').forEach(x => x.classList.remove('sel'));
+      c.classList.add('sel');
+    });
+  });
+
+  // buttons
+  $('btn-survey').addEventListener('click', runSurvey);
+  $('btn-clip').addEventListener('click', addClip);
+  $('btn-outlook').addEventListener('click', runOutlook);
+  $('btn-estat').addEventListener('click', searchEstat);
+  $('btn-save-appid').addEventListener('click', saveAppId);
+  $('btn-export').addEventListener('click', exportJson);
+  $('btn-merge').addEventListener('click', mergeJson);
+  $('btn-import').addEventListener('click', () =>
+    armButton($('btn-import'), 'もう一度タップで置き換え', importJson));
+  $('btn-wipe').addEventListener('click', () =>
+    armButton($('btn-wipe'), 'もう一度タップで削除', wipeAll));
+
+  bindListOps('survey-list', 'surveys', renderSurveys);
+  bindListOps('clip-list', 'clips', renderClips);
+  bindListOps('report-list', 'reports', renderReports);
+
+  await detectAndLoad();
+  $('storage-mode').textContent =
+    storageMode === 'artifact' ? 'Claude永続ストレージ（この会話をまたいで保持）' :
+    storageMode === 'local' ? 'このブラウザ内（localStorage）' :
+    'メモリのみ（ページを閉じると消えます）';
+  renderAll();
+
+  lineChart('chart-pop', POP_DATA, '万人', '#27436B');
+  lineChart('chart-aging', AGING_DATA, '%', '#B7412F');
+}
+
+init();
+</script>
+</body>
+</html>
